@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signup - TasteMate</title>
+  <link rel="stylesheet" href="home.css" />
+
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: var(--bg);
+    }
+
+    .auth-card {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .auth-card h2 {
+      margin-bottom: 16px;
+    }
+
+    .auth-card input {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .auth-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .notice {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <h2>Create your TasteMate account</h2>
+      <p class="notice">Sign up once and save your favorite recipes.</p>
+
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text" placeholder="Your full name" />
+
+      <label for="signEmail">Email address</label>
+      <input id="signEmail" type="email" placeholder="you@example.com" />
+
+      <label for="signPassword">Password</label>
+      <input id="signPassword" type="password" placeholder="Choose a strong password" />
+
+      <div class="auth-actions">
+        <a href="login.html" class="link">Have an account?</a>
+        <button id="doSignup" class="cta-btn">Sign up</button>
+      </div>
+
+      <p id="signupMsg" class="notice"></p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+
+  <script>
+    document.getElementById('doSignup').addEventListener('click', async () => {
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('signEmail').value.trim();
+      const pass = document.getElementById('signPassword').value;
+
+      const msg = document.getElementById('signupMsg');
+
+      const res = await Auth.signup({ name, email, password: pass });
+
+      if (res.success) {
+        msg.textContent = 'Account created! Redirecting...';
+        setTimeout(() => { window.location = 'index.html'; }, 900);
+      } else {
+        msg.textContent = res.message;
+      }
+    });
+  </script>
+</body>
+</html>

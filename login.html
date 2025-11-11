@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - TasteMate</title>
+  <link rel="stylesheet" href="home.css" />
+
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: var(--bg);
+    }
+
+    .auth-card {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .auth-card h2 {
+      margin-bottom: 16px;
+    }
+
+    .auth-card input {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .auth-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .notice {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <h2>Welcome User</h2>
+      <p class="notice">Login to access additional features like favorites and saving recipes.</p>
+
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" />
+
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter password" />
+
+      <div class="auth-actions">
+        <button id="doLogin" class="cta-btn">Login</button>
+        <a href="signup.html" class="link">Create account</a>
+      </div>
+
+      <p id="loginMsg" class="notice"></p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+
+  <script>
+    document.getElementById('doLogin').addEventListener('click', async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const msg = document.getElementById('loginMsg');
+
+      const res = await Auth.login(email, pass);
+
+      if (res.success) {
+        msg.textContent = 'Login successful! Redirecting...';
+        setTimeout(() => { window.location = 'index.html'; }, 700);
+      } else {
+        msg.textContent = res.message;
+      }
+    });
+  </script>
+</body>
+</html>

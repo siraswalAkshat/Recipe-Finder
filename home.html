@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Finder - Discover & Cook</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  
+  <header class="navbar">
+    <div class="logo">Taste<span>Mate</span></div>
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#trending">Trending</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      
+      <button class="cta-btn" id="joinBtn">Join Now</button>
+    </div>
+  </header>
+
+  
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Find Your Next <span>Delicious</span> Recipe</h1>
+      <p>Search thousands of recipes, trending dishes, and more — all in one place.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search recipes like pasta, salad..." />
+        <button id="searchBtn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="trending" id="trending">
+    <h2>🔥 Trending Recipes</h2>
+    <div class="recipe-grid" id="trendingGrid"></div>
+  </section>
+
+  
+  <section class="recipes" id="recipes">
+    <h2>🍽️ Search Results</h2>
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </section>
+
+  
+  <section class="about" id="about">
+    <div class="about-content">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="About Cooking">
+      <div class="about-text">
+        <h2>About TasteMate</h2>
+        <p>We help food lovers find, cook, and share amazing recipes from around the world. Discover dishes, explore cuisines, and make every meal special.</p>
+        <button>Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="contact" id="contact">
+    <h2>Stay Updated</h2>
+    <p>Subscribe for weekly recipe ideas and cooking tips!</p>
+    <div class="newsletter">
+      <input type="email" placeholder="Enter your email" />
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  
+  <footer>
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Pinterest</a>
+    </div>
+    <p>© 2025 TasteMate. All rights reserved.</p>
+  </footer>
+
+  
+  <div class="modal hidden" id="recipeModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose">✖</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  
+  <script src="auth.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
